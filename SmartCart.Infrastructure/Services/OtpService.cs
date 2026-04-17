@@ -1,15 +1,18 @@
 ﻿using Microsoft.Extensions.Caching.Memory;
+using SmartCart.Application.Common.Interfaces;
 
 namespace SmartCart.Infrastructure.Services;
 
-public class OtpService
+public class OtpService : IOtpService
 {
     private readonly IMemoryCache _cache;
+    private readonly ISmsSender _smsSender;
     private static readonly TimeSpan Expiration = TimeSpan.FromMinutes(5);
 
-    public OtpService(IMemoryCache cache)
+    public OtpService(IMemoryCache cache, ISmsSender smsSender)
     {
         _cache = cache;
+        _smsSender = smsSender;
     }
 
     public string GenerateOtp()
@@ -38,5 +41,19 @@ public class OtpService
 
         _cache.Remove(key);
         return true;
+    }
+
+    public async Task<string> GenerateAndSendOtpAsync(string phoneNumber, CancellationToken cancellationToken = default)
+    {
+        var otp = GenerateOtp();
+        StoreOtp(phoneNumber, otp);
+        await _smsSender.SendSmsAsync(phoneNumber, $"Your OTP code is: {otp}", cancellationToken);
+        return otp;
+    }
+
+    public async Task<bool> VerifyOtpAsync(string phoneNumber, string code, CancellationToken cancellationToken = default)
+    {
+        await Task.CompletedTask;
+        return VerifyOtp(phoneNumber, code);
     }
 }

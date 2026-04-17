@@ -1,4 +1,4 @@
-﻿namespace SmartCart.Application.ResponseModel;
+namespace SmartCart.Application.ResponseModel;
 
 public class ResponseModel<T>
 {
@@ -36,7 +36,7 @@ public class ResponseModel<T>
         => new() { IsSucceeded = false, Message = message, StatusCode = 500 };
 }
 
-public static class ResponseModel
+public static class ResponseModelHelper
 {
     public static ResponseModel<T> Success<T>(T data, string message = "Əməliyyat uğurlu oldu", int statusCode = 200)
         => ResponseModel<T>.Success(data, message, statusCode);

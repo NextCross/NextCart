@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Mirtalib.Amirli/source/repos/**)",
+      "Bash(unzip -q QueueManagementSystem.zip)",
+      "Bash(unzip -o -q \"/c/Users/Mirtalib.Amirli/Downloads/QueueManagementSystem.zip\")",
+      "Bash(ls -d QueueManagementSystem)",
+      "Bash(xargs ls *)",
+      "Bash(dotnet restore *)",
+      "Bash(dotnet build *)",
+      "Bash(cat)",
+      "Read(//tmp/**)",
+      "Bash(grep -E \"\\\\.cs$|appsettings\")",
+      "Bash(dotnet run *)",
+      "Bash(curl -s http://localhost:5000/swagger/)",
+      "Bash(dotnet clean *)",
+      "Bash(curl -s http://localhost:5000/swagger/index.html)",
+      "Bash(curl -s -X POST http://localhost:5000/api/v1/auth/request-otp -H 'Content-Type: application/json' -d '{\"phoneNumber\": \"+994501234567\", \"storeCode\": \"DEMO-001\"}')",
+      "Bash(pkill -f \"dotnet run\")",
+      "Bash(pkill -f \"SmartCartSystem\")",
+      "Bash(taskkill /F /IM dotnet.exe)",
+      "Bash(powershell -Command \"Get-Process dotnet -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue\")",
+      "Bash(curl -s -X POST http://localhost:5201/api/v1/auth/request-otp -H 'Content-Type: application/json' -d '{\"phoneNumber\": \"+994501234567\", \"storeCode\": \"DEMO-001\"}')",
+      "Bash(dotnet ef *)",
+      "Bash(dotnet tool *)",
+      "Bash(dotnet-ef migrations *)",
+      "Bash(dotnet add *)",
+      "Bash(dotnet-ef database *)",
+      "Bash(xargs grep *)",
+      "Bash(curl -s -X POST http://localhost:5201/api/v1/auth/request-otp -H 'Content-Type: application/json' -d '{\"phoneNumber\": \"+994501234567\", \"storeCode\": \"INVALID\"}')",
+      "Bash(curl -s -w '\\\\n%{http_code}\\\\n' -X POST http://localhost:5201/api/v1/auth/request-otp -H 'Content-Type: application/json' -d '{\"phoneNumber\": \"+994501234567\", \"storeCode\": \"INVALID\"}')"
+    ]
+  }
+}
