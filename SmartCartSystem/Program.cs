@@ -42,6 +42,8 @@ builder.Services.AddHttpContextAccessor();
 
 // Endpoint Explorer
 builder.Services.AddEndpointsApiExplorer();
+// Swagger
+builder.Services.AddSwaggerGen();
 
 #endregion
 
@@ -73,6 +75,8 @@ using (var scope = app.Services.CreateScope())
 if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 // Custom Exception Handling
